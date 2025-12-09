@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fiche Contact - Cabinet Naïm & Associés</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Source+Sans+Pro:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --noir: #1a1a1a;
+            --blanc: #ffffff;
+            --rouge: #c41e3a;
+            --rouge-fonce: #9a1830;
+            --gris-clair: #f5f5f5;
+            --gris-bordure: #e0e0e0;
+            --gris-texte: #555555;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Source Sans Pro', sans-serif; font-weight: 300; color: var(--noir); background: var(--blanc); line-height: 1.6; font-size: 14px; }
+        .container { max-width: 800px; margin: 0 auto; padding: 40px 30px; }
+        .header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 40px; padding-bottom: 25px; border-bottom: 2px solid var(--noir); }
+        .logo { font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 700; letter-spacing: 2px; }
+        .logo span { color: var(--rouge); font-size: 48px; }
+        .dossier-info { text-align: right; }
+        .dossier-info p { font-size: 13px; margin-bottom: 5px; }
+        .section { margin-bottom: 35px; }
+        .section-title { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 600; color: var(--noir); margin-bottom: 15px; padding-bottom: 8px; border-bottom: 1px solid var(--rouge); text-transform: uppercase; letter-spacing: 1px; }
+        .form-table { width: 100%; border-collapse: collapse; margin-bottom: 20px; border: 2px solid var(--noir); }
+        .form-table td { padding: 10px 12px; border: 1.5px solid var(--noir); vertical-align: middle; }
+        .form-table td:first-child { background: var(--gris-clair); font-weight: 400; width: 35%; color: var(--gris-texte); }
+        .form-table td:last-child { width: 65%; min-height: 30px; }
+        .form-input { width: 100%; padding: 8px 10px; border: 1px solid var(--gris-bordure); font-family: 'Source Sans Pro', sans-serif; font-size: 14px; background: var(--blanc); transition: border-color 0.2s ease; }
+        .form-input:focus { outline: none; border-color: var(--rouge); }
+        .form-textarea { width: 100%; padding: 8px 10px; border: 1px solid var(--gris-bordure); font-family: 'Source Sans Pro', sans-serif; font-size: 14px; background: var(--blanc); resize: vertical; min-height: 60px; transition: border-color 0.2s ease; }
+        .form-textarea:focus { outline: none; border-color: var(--rouge); }
+        .legal-text { text-align: justify; margin-bottom: 15px; font-size: 13px; color: var(--gris-texte); }
+        .legal-text strong { font-weight: 600; color: var(--noir); }
+        .highlight-box { background: var(--gris-clair); border-left: 4px solid var(--rouge); padding: 15px 20px; margin: 20px 0; }
+        .highlight-box p { font-size: 13px; text-align: justify; }
+        .ia-section { background: linear-gradient(135deg, #fafafa 0%, #f0f0f0 100%); border: 1px solid var(--gris-bordure); border-radius: 4px; padding: 25px; margin: 25px 0; }
+        .ia-section .section-title { color: var(--rouge); border-bottom-color: var(--rouge); }
+        .ia-list { list-style: none; margin: 15px 0; }
+        .ia-list li { position: relative; padding-left: 25px; margin-bottom: 10px; font-size: 13px; }
+        .ia-list li::before { content: "▸"; position: absolute; left: 0; color: var(--rouge); font-weight: bold; }
+        .warning-box { background: #fff5f5; border: 1px solid var(--rouge); border-radius: 4px; padding: 15px 20px; margin: 20px 0; }
+        .warning-box .warning-title { font-weight: 600; color: var(--rouge); margin-bottom: 10px; font-size: 14px; }
+        .warning-box p { font-size: 13px; text-align: justify; }
+        .checkbox-container { display: flex; align-items: flex-start; margin: 20px 0; padding: 15px; background: var(--gris-clair); border-radius: 4px; }
+        .checkbox-container input[type="checkbox"] { width: 20px; height: 20px; margin-right: 15px; margin-top: 2px; accent-color: var(--rouge); flex-shrink: 0; }
+        .checkbox-container label { font-size: 13px; color: var(--gris-texte); cursor: pointer; }
+        .checkbox-container label strong { color: var(--noir); }
+        .signature-section { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--gris-bordure); }
+        .date-lieu { display: flex; gap: 30px; margin-bottom: 20px; }
+        .date-lieu div { flex: 1; }
+        .date-lieu label { font-size: 13px; color: var(--gris-texte); display: block; margin-bottom: 5px; }
+        .submit-btn { display: block; width: 100%; padding: 15px 30px; background: var(--rouge); color: var(--blanc); border: none; font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; transition: background-color 0.3s ease; margin-top: 30px; }
+        .submit-btn:hover { background: var(--rouge-fonce); }
+        .footer { margin-top: 40px; padding-top: 20px; border-top: 2px solid var(--noir); text-align: center; font-size: 11px; color: var(--gris-texte); }
+        .footer p { margin-bottom: 3px; }
+        .required::after { content: " *"; color: var(--rouge); }
+        .required-note { font-size: 12px; color: var(--gris-texte); margin-bottom: 20px; font-style: italic; }
+        @media print {
+            body { font-size: 12px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .container { padding: 20px; }
+            .form-table { border: 2px solid #000 !important; }
+            .form-table td { border: 1.5px solid #000 !important; }
+            .form-table td:first-child { background: #f0f0f0 !important; }
+            .submit-btn { display: none; }
+        }
+        @media (max-width: 600px) {
+            .header { flex-direction: column; gap: 20px; }
+            .dossier-info { text-align: left; }
+            .date-lieu { flex-direction: column; gap: 15px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">CABINET <span>naïm</span> & ASSOCIÉS</div>
+            <div class="dossier-info"><p><strong>FICHE DE CONTACT CLIENT</strong></p></div>
+        </header>
+
+        <p class="required-note">Les champs marqués d'un astérisque (*) sont obligatoires.</p>
+
+        <form name="fiche-contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/merci.html">
+            <input type="hidden" name="form-name" value="fiche-contact">
+            <p style="display:none;"><label>Ne pas remplir : <input name="bot-field"></label></p>
+
+            <section class="section">
+                <h2 class="section-title">Informations personnelles</h2>
+                <table class="form-table">
+                    <tr><td><label for="date" class="required">Date</label></td><td><input type="date" id="date" name="date" class="form-input" required></td></tr>
+                    <tr><td><label for="nom" class="required">Nom</label></td><td><input type="text" id="nom" name="nom" class="form-input" required></td></tr>
+                    <tr><td><label for="prenom" class="required">Prénom</label></td><td><input type="text" id="prenom" name="prenom" class="form-input" required></td></tr>
+                    <tr><td><label for="date_naissance">Date et lieu de naissance</label></td><td><input type="text" id="date_naissance" name="date_lieu_naissance" class="form-input" placeholder="Ex: 15/03/1980 à Paris"></td></tr>
+                    <tr><td><label for="adresse" class="required">Adresse</label></td><td><input type="text" id="adresse" name="adresse" class="form-input" required></td></tr>
+                    <tr><td><label for="email" class="required">Email</label></td><td><input type="email" id="email" name="email" class="form-input" required></td></tr>
+                    <tr><td><label for="mobile" class="required">Mobile</label></td><td><input type="tel" id="mobile" name="mobile" class="form-input" required></td></tr>
+                </table>
+            </section>
+
+            <section class="section">
+                <h2 class="section-title">Informations société</h2>
+                <table class="form-table">
+                    <tr><td><label for="societe">Nom de la Société</label></td><td><input type="text" id="societe" name="nom_societe" class="form-input"></td></tr>
+                    <tr><td><label for="siege">Siège social</label></td><td><input type="text" id="siege" name="siege_social" class="form-input"></td></tr>
+                    <tr><td><label for="mail_societe">Email</label></td><td><input type="email" id="mail_societe" name="email_societe" class="form-input"></td></tr>
+                    <tr><td><label for="infos_comp">Informations complémentaires</label></td><td><textarea id="infos_comp" name="informations_complementaires" class="form-textarea"></textarea></td></tr>
+                </table>
+            </section>
+
+            <section class="section">
+                <h2 class="section-title">Convention d'honoraires</h2>
+                <div class="highlight-box">
+                    <p>Une convention d'honoraires est conclue pour chaque dossier en vertu de la loi du 6 août 2015 n°2015-990. À défaut d'autre accord, le montant des honoraires est déterminé à <strong>500 € HT de l'heure</strong>. Une convention peut être formalisée par email ou par écrit.</p>
+                </div>
+            </section>
+
+            <section class="section ia-section">
+                <h2 class="section-title">Utilisation de l'Intelligence Artificielle</h2>
+                <p class="legal-text">Le Cabinet Naïm & Associés utilise des outils d'intelligence artificielle de manière <strong>complémentaire</strong> à ses activités professionnelles, dans l'objectif d'améliorer la qualité des prestations fournies à ses clients. Ces outils comprennent notamment :</p>
+                <ul class="ia-list">
+                    <li><strong>Claude</strong> (Anthropic) – Assistant IA pour l'analyse et la rédaction</li>
+                    <li><strong>ChatGPT</strong> (OpenAI) – Assistant IA pour la recherche et l'aide à la rédaction</li>
+                    <li><strong>Plaud AI</strong> – Enregistreur vocal avec transcription automatique</li>
+                    <li><strong>Yousign</strong> – Application de signature électronique des documents</li>
+                </ul>
+                <p class="legal-text"><strong>Signature électronique :</strong> Le numéro de téléphone et l'adresse email renseignés dans la présente fiche pourront être utilisés, le cas échéant, pour établir et signer un contrat (notamment la convention d'honoraires) via l'application Yousign.</p>
+                <p class="legal-text"><strong>Garanties apportées :</strong> L'ensemble des informations et documents produits à l'aide de ces outils d'intelligence artificielle sont systématiquement <strong>vérifiés, contrôlés et, le cas échéant, remis en cause</strong> par les avocats du cabinet. L'utilisation de l'IA ne se substitue en aucun cas au travail d'analyse, de conseil et de rédaction effectué par les professionnels du droit.</p>
+                <div class="warning-box">
+                    <p class="warning-title">⚠ ENREGISTREMENT DES COMMUNICATIONS TÉLÉPHONIQUES</p>
+                    <p>Je suis informé(e) que <strong>les échanges téléphoniques sur le téléphone fixe et le téléphone mobile du cabinet sont susceptibles d'être enregistrés et transcrits</strong> à l'aide de l'outil Plaud AI, afin d'être intégrés au dossier pour assurer un meilleur suivi de l'affaire.</p>
+                    <p style="margin-top: 10px;"><strong>Seules les conversations WhatsApp ne font pas l'objet d'enregistrement ni de transcription.</strong></p>
+                    <p style="margin-top: 10px;"><strong>Droit d'opposition :</strong> Si je souhaite qu'un échange téléphonique ne soit pas enregistré et transcrit, <strong>je dois le préciser expressément au début de chaque appel</strong>. À défaut d'opposition exprimée, l'enregistrement et la transcription seront effectués conformément aux pratiques du cabinet.</p>
+                </div>
+            </section>
+
+            <section class="section">
+                <h2 class="section-title">Informations sur le traitement des données à caractère personnel</h2>
+                <p class="legal-text">J'accepte que la <strong>SELARL NAÏM & ASSOCIÉS</strong>, dont le siège social est sis 23 Avenue de Versailles 75016 PARIS, responsable du traitement de mes données à caractère personnel, conserve et utilise, pour la durée de la procédure dans laquelle je l'ai chargée de me représenter, les informations me concernant dans la mesure où elles sont nécessaires à l'instruction de ma défense, la gestion et le suivi de mon dossier.</p>
+                <p class="legal-text">Je sais que les données à caractère personnel me concernant cesseront d'être utilisées lorsque prendra fin la mission de la SELARL NAÏM & ASSOCIÉS. Elles seront ensuite archivées pendant une durée de <strong>cinq ans</strong> à l'issue de laquelle elles seront détruites.</p>
+                <p class="legal-text">J'accepte que mes coordonnées soient transmises, dans la même limite des nécessités de la défense de mes intérêts dans la procédure, à des sous-traitants ou des prestataires, tels des huissiers, des traducteurs, etc.</p>
+                <p class="legal-text">J'ai connaissance de ce que je peux retirer mon consentement à tout moment et que je dispose du droit de demander à la SELARL NAÏM & ASSOCIÉS d'accéder à mes données à caractère personnel, à leur rectification ou à leur effacement ou de m'opposer à tout ou partie de l'utilisation qui en est faite. Par ailleurs, je peux saisir la <strong>CNIL</strong> en cas de difficulté.</p>
+                <p class="legal-text"><strong>J'accepte également l'utilisation de Plaud AI, enregistreur vocal avec transcription sur IA, ainsi que des outils d'intelligence artificielle mentionnés ci-dessus dans le cadre du traitement de mon dossier.</strong></p>
+            </section>
+
+            <section class="section">
+                <h2 class="section-title">Consentements</h2>
+                <div class="checkbox-container">
+                    <input type="checkbox" id="consent_donnees" name="consentement_donnees" value="oui" required>
+                    <label for="consent_donnees"><strong>J'ai compris l'ensemble des informations qui précèdent et accepte que mes données personnelles soient utilisées par la SELARL NAÏM & ASSOCIÉS dans les conditions ci-dessus décrites.</strong></label>
+                </div>
+                <div class="checkbox-container">
+                    <input type="checkbox" id="consent_ia" name="consentement_ia" value="oui" required>
+                    <label for="consent_ia"><strong>J'accepte l'utilisation des outils d'intelligence artificielle (Claude, ChatGPT, Plaud AI) par le cabinet dans le cadre du traitement de mon dossier.</strong></label>
+                </div>
+                <div class="checkbox-container">
+                    <input type="checkbox" id="consent_enregistrement" name="consentement_enregistrement" value="oui" required>
+                    <label for="consent_enregistrement"><strong>J'accepte que mes communications téléphoniques avec le cabinet puissent être enregistrées et transcrites, et je suis informé(e) de mon droit d'opposition à exercer au début de chaque appel.</strong></label>
+                </div>
+                <div class="checkbox-container">
+                    <input type="checkbox" id="consent_yousign" name="consentement_yousign" value="oui" required>
+                    <label for="consent_yousign"><strong>J'accepte l'utilisation de Yousign pour la signature électronique des documents et que mes coordonnées (email et téléphone) soient utilisées à cette fin.</strong></label>
+                </div>
+            </section>
+
+            <section class="signature-section">
+                <div class="date-lieu">
+                    <div><label for="fait_a">Fait à</label><input type="text" id="fait_a" name="fait_a" class="form-input" required></div>
+                    <div><label for="le">Le</label><input type="date" id="le" name="date_signature" class="form-input" required></div>
+                </div>
+                <div class="checkbox-container">
+                    <input type="checkbox" id="lu_approuve" name="lu_et_approuve" value="oui" required>
+                    <label for="lu_approuve"><strong>Lu et approuvé</strong> – En cochant cette case, je confirme avoir lu et compris l'ensemble des informations présentes sur cette fiche et donne mon consentement éclairé.</label>
+                </div>
+            </section>
+
+            <button type="submit" class="submit-btn">Envoyer ma fiche de contact</button>
+        </form>
+
+        <footer class="footer">
+            <p><strong>SELARL NAÏM & ASSOCIÉS</strong></p>
+            <p>23 Avenue de Versailles – 75016 PARIS</p>
+            <p>RCS Paris 480 374 925</p>
+            <p>Avocats au Barreau de Paris</p>
+        </footer>
+    </div>
+</body>
+</html>
